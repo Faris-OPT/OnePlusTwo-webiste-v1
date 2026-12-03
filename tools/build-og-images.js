@@ -20,7 +20,7 @@ const SKIP = new Set(['404.html']);
 
 function pages() {
   const list = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).map((f) => f);
-  for (const dir of ['blog', 'hardware']) {
+  for (const dir of ['blog', 'hardware', 'authors']) {
     const d = path.join(ROOT, dir);
     if (fs.existsSync(d)) fs.readdirSync(d).filter((f) => f.endsWith('.html')).forEach((f) => list.push(`${dir}/${f}`));
   }

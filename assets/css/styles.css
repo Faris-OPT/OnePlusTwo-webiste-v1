@@ -842,3 +842,6 @@ ul.brand-row { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 600px) { .key-facts th[scope="row"], .key-facts td { display: block; width: auto; } .key-facts th[scope="row"] { border-bottom: 0; padding-bottom: 4px; } .key-facts td { padding-top: 4px; } }
 .quote-more { margin-top: 16px; text-align: center; }
 .glossary-hint { margin-top: 4px; }
+/* Blog author box (December 2026) */
+.author-box { margin-top: 40px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); display: grid; gap: 8px; }
+.author-box p { max-width: none; }

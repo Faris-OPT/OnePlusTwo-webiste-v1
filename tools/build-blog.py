@@ -43,7 +43,17 @@ SITE = 'https://www.oneplustwo.co.uk'
 FEED = '/blog/feed.xml'
 FEED_LINK = f'<link rel="alternate" type="application/rss+xml" title="OnePlusTwo blog" href="{FEED}">'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AUTHOR = 'Admin'
+# The person shown as the author of every article, with an author page at /authors/<slug>.
+AUTHOR = {
+    'name': 'Faris A.',
+    'slug': 'faris-a',
+    'job_title': 'Admin & Digital Media',
+    'linkedin': 'https://www.linkedin.com/in/faris-afghan-94362a39b/',
+    'bio': ('Faris looks after the OnePlusTwo website, blog and social media. He writes plain-English guides '
+            'for venue owners, drawing on the team behind OnePlusTwo, who opened their first restaurant in '
+            'Coventry in 1998 and have been building their own POS software since 2005.'),
+}
+AUTHOR_URL = f'/authors/{AUTHOR["slug"]}'
 WORDS_PER_MINUTE = 220
 CATEGORIES = {
     'tips': 'Tips for venues',
@@ -220,7 +230,7 @@ def article_page(template, post, others):
         'description': post['description'],
         'datePublished': post['date'],
         'dateModified': post.get('updated', post['date']),
-        'author': {'@type': 'Person', 'name': AUTHOR},
+        'author': author_schema(),
         'publisher': {'@type': 'Organization', '@id': SITE + '/#organization', 'name': 'OnePlusTwo', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/img/logo-dark.png'}},
         'mainEntityOfPage': canonical,
         'image': image_abs,
@@ -235,13 +245,14 @@ def article_page(template, post, others):
                 '<a class="text-link" href="/blog">See all articles</a></div><div class="grid grid-3 grid--top" style="gap: 40px 32px;">'
                 + ''.join(card(o) for o in others[:3]) + '</div></div></section>\n')
     main = f'''<main id="main">
-<section class="page-head article-head"><div class="container"><div class="stack article-intro"><a class="breadcrumb" href="/blog">Blog</a><span class="label">{CATEGORIES[post["category"]]}</span><h1 class="h1--page">{esc(post["title"])}</h1><p class="article-meta">By {AUTHOR} · <time datetime="{post["date"]}">{nice_date(post["date_obj"])}</time>{updated_html(post)} · {post["minutes"]} min read</p></div></div></section>
+<section class="page-head article-head"><div class="container"><div class="stack article-intro"><a class="breadcrumb" href="/blog">Blog</a><span class="label">{CATEGORIES[post["category"]]}</span><h1 class="h1--page">{esc(post["title"])}</h1><p class="article-meta">By <a href="{AUTHOR_URL}">{esc(AUTHOR["name"])}</a>, {esc(AUTHOR["job_title"])} · <time datetime="{post["date"]}">{nice_date(post["date_obj"])}</time>{updated_html(post)} · {post["minutes"]} min read</p></div></div></section>
 <section class="section section--flush-top"><div class="container"><div class="article-wrap">
 {image_html(post, "article-hero")}
 <aside class="quick-answer"><span class="label">Quick answer</span><p>{esc(post["answer"])}</p></aside>
 <div class="article-body">
 {markdown(post["body_md"])}
 </div>
+{author_box()}
 </div></div></section>
 {more}<section class="section section--flush-top" style="padding-top: var(--section);">
   <div class="container">
@@ -251,6 +262,38 @@ def article_page(template, post, others):
     </div>
   </div>
 </section>
+</main>'''
+    return before + main + after
+
+
+def author_schema():
+    return {'@type': 'Person', '@id': SITE + AUTHOR_URL + '#person', 'name': AUTHOR['name'], 'url': SITE + AUTHOR_URL,
+            'jobTitle': AUTHOR['job_title'], 'worksFor': {'@type': 'Organization', '@id': SITE + '/#organization', 'name': 'OnePlusTwo'},
+            'sameAs': [AUTHOR['linkedin']]}
+
+
+def author_box():
+    return (f'<aside class="author-box"><span class="label">About the author</span>'
+            f'<p><strong><a href="{AUTHOR_URL}">{esc(AUTHOR["name"])}</a></strong>, {esc(AUTHOR["job_title"])} at OnePlusTwo</p>'
+            f'<p>{esc(AUTHOR["bio"])}</p>'
+            f'<p><a class="text-link" href="{AUTHOR["linkedin"]}" target="_blank" rel="noopener">{esc(AUTHOR["name"])} on LinkedIn'
+            f'<span class="visually-hidden"> (opens in a new tab)</span></a></p></aside>')
+
+
+def author_page(template, posts):
+    canonical = SITE + AUTHOR_URL
+    title = f'{AUTHOR["name"]}, {AUTHOR["job_title"]} | OnePlusTwo'
+    description = f'Articles by {AUTHOR["name"]}, {AUTHOR["job_title"]} at OnePlusTwo: practical EPOS and POS guides for UK hospitality venues.'
+    schema = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canonical, 'name': title,
+              'mainEntity': {**author_schema(), 'description': AUTHOR['bio']}}
+    head = f'<script type="application/ld+json" data-schema="author">{json.dumps(schema, ensure_ascii=False, separators=(",", ":"))}</script>\n'
+    before, after = page_shell(template, title, description, canonical, 'profile', head)
+    newest = sorted(posts, key=lambda p: p['date'], reverse=True)
+    main = f'''<main id="main">
+<section class="page-head"><div class="container"><div class="stack"><a class="breadcrumb" href="/blog">Blog</a><h1 class="h1--page">{esc(AUTHOR["name"])}</h1><p class="lead">{esc(AUTHOR["job_title"])} at OnePlusTwo</p><p>{esc(AUTHOR["bio"])}</p><p><a class="text-link" href="{AUTHOR["linkedin"]}" target="_blank" rel="noopener">{esc(AUTHOR["name"])} on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></p></div></div></section>
+<section class="section section--flush-top"><div class="container stack stack--lg"><h2 class="h2--sm">Articles by {esc(AUTHOR["name"])}</h2><div class="grid grid-3 grid--top" style="gap: 40px 32px;">
+{"".join(card(p) for p in newest)}
+</div></div></section>
 </main>'''
     return before + main + after
 
@@ -281,10 +324,11 @@ def listing_main(posts):
 
 def update_sitemap(posts):
     sitemap = read('sitemap.xml')
-    sitemap = re.sub(r'\s*<url><loc>https://www\.oneplustwo\.co\.uk/blog[^<]*</loc>.*?</url>', '', sitemap)
+    sitemap = re.sub(r'\s*<url><loc>https://www\.oneplustwo\.co\.uk/(?:blog|authors/)[^<]*</loc>.*?</url>', '', sitemap)
     newest = max(p['date'] for p in posts)
     entries = f'  <url><loc>{SITE}/blog</loc><lastmod>{newest}</lastmod><priority>0.7</priority></url>\n' + ''.join(
         f'  <url><loc>{SITE}{p["url"]}</loc><lastmod>{p.get("updated", p["date"])}</lastmod><priority>0.6</priority></url>\n' for p in posts)
+    entries += f'  <url><loc>{SITE}{AUTHOR_URL}</loc><lastmod>{newest}</lastmod><priority>0.4</priority></url>\n'
     sitemap = sitemap.replace('</urlset>', entries + '</urlset>')
     write('sitemap.xml', sitemap)
 
@@ -365,6 +409,10 @@ def main():
     for post in posts:
         others = [p for p in posts if p is not post]
         write(f'blog/{post["slug"]}.html', article_page(template, post, others))
+    for old in glob.glob(os.path.join(ROOT, 'authors', '*.html')):
+        if os.path.basename(old)[:-5] != AUTHOR['slug']:
+            os.remove(old)
+    write(f'authors/{AUTHOR["slug"]}.html', author_page(template, posts))
 
     start, end = template.index('<main id="main">'), template.index('</main>') + len('</main>')
     listing = template[:start] + listing_main(posts) + template[end:]
