@@ -173,3 +173,9 @@ Read this before making any changes. It records decisions made while designing a
 
 - Customers who open a Zempler Bank business account through https://www.zemplerbank.com/landing/business/go/generic/?PC=BAS480 get £100 off their EPOS kit. Shown as a subtle "Partner offer" strip (`.partner-strip`) on /shop (under the intro) and /pricing (under the ultimate bundle); links use `rel="sponsored noopener"`.
 - The strip shows the Zempler Bank logo (`assets/img/partners/zempler-bank.png`). There is no checkout tickbox (removed at the user's request) and no automatic discount; staff apply the £100 themselves.
+
+## OnePlusTwo Assistant app privacy policy (December 2026)
+
+- `/ai-app-privacy` (ai-app-privacy.html) is the privacy policy for the OnePlusTwo Assistant phone app, supplied by Abdullah. The address is built into the app and given to Google Play and the App Store: never rename, move, redirect, delete or put it behind a login or cookie wall.
+- Don't change its wording or "Last updated" date; the answers given to Google and Apple must match it word for word. Changes come from Abdullah as a new version. Header and footer may be updated like any other page.
+- Linked as "App privacy policy" in the footer (next to "Privacy policy") on every page, and listed in sitemap.xml. The website privacy policy (/privacy-policy) is separate.
