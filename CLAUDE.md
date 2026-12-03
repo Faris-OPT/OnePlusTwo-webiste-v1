@@ -8,6 +8,7 @@ Read this before making any changes. It records decisions made while designing a
 - Main customers: hospitality (restaurants, cafes, takeaways, events and festivals). Retail is served too, but always shown second.
 - Based at Business Innovation Centre, Binley, Coventry, CV3 2TX. Phone +44 24 7775 2650, email hello@oneplustwo.co.uk.
 - Social: instagram.com/oneplustwoepos, facebook.com/oneplustwoepos, linkedin.com/company/oneplustwo, tiktok.com/@oneplustwoepos
+- Reviews: Trustpilot https://uk.trustpilot.com/review/oneplustwo.co.uk (linked in the footer social links on every page) and Google Business Profile https://share.google/gIFvxppXJUL0D2ZJ3. /customers ends with a "Use OnePlusTwo? Tell us how we're doing" section (`#leave-a-review`) with buttons to both.
 - History: first restaurant in Coventry in 1998; started building its own POS in 2005; limited company in 2013; OnePlusTwo founded as a sister company in 2023; self-service kiosk app launched in 2024. "Nearly 20 years" in POS software.
 
 ## How the site works
@@ -15,7 +16,7 @@ Read this before making any changes. It records decisions made while designing a
 - Plain HTML, CSS and JavaScript. No framework and no build step. Hosted on Vercel, which deploys automatically from GitHub.
 - `vercel.json` sets clean URLs (`pricing.html` is served at `/pricing`) and redirects old Squarespace addresses. Add a redirect whenever a page is renamed or removed.
 - All styling is in `assets/css/styles.css`. Colours and fonts are CSS variables in `:root`. Reuse existing classes rather than adding inline styles.
-- Pages load `styles.css?v=N` (currently 46) and `main.js?v=N` (currently 44). After changing either file, increase N in every HTML page so browsers pick up the new version.
+- Pages load `styles.css?v=N` (currently 48) and `main.js?v=N` (currently 44). After changing either file, increase N in every HTML page so browsers pick up the new version.
 - `assets/js/main.js` handles the mobile menu, the enquiry form, the blog filter, the option pickers and the Why us? timeline.
 - The header and footer are copied into every HTML page. A change to either must be made in every page file.
 - When adding a page: copy an existing page, update the `<title>`, meta description, `canonical` link and `og:` tags, add it to `sitemap.xml`, and link it from the header or footer if needed.
@@ -151,7 +152,7 @@ Read this before making any changes. It records decisions made while designing a
 
 - Live at `/blog` since November 2026, linked in the header menu (after "Why us?") and the footer Company column. Articles are at `/blog/<slug>`.
 - Articles are written as Markdown in `content/blog/<slug>.md` (header block explained at the top of `tools/build-blog.py`), then `python3 tools/build-blog.py` builds `blog/<slug>.html`, the listing inside `<main>` of blog.html, and the blog entries in sitemap.xml and llms.txt. Don't edit `blog/*.html` or the blog.html listing by hand, and don't edit them in the back office: the next build overwrites them. `content/` and `tools/` are kept off the live site by `.vercelignore`.
-- Author shown as "Admin". Every article opens with a "Quick answer" box (40 to 60 words) for AI search, and only states facts and prices already on the site. Use the site's illustrations unless the user supplies photos; ask the user for images and, for customer stories, real facts and quotes before writing.
+- Author: Faris A., Admin & Digital Media (LinkedIn https://www.linkedin.com/in/faris-afghan-94362a39b/), set in `AUTHOR` in build-blog.py. Each article shows a linked byline and an "About the author" box; build-blog.py also writes the author page `/authors/faris-a` (ProfilePage + Person structured data, in sitemap.xml). Every article opens with a "Quick answer" box (40 to 60 words) for AI search, and only states facts and prices already on the site. Use the site's illustrations unless the user supplies photos; ask the user for images and, for customer stories, real facts and quotes before writing.
 - Publishing for now: the user sends a topic, Claude drafts it and opens a pull request with a preview. A "Blog posts" section in the back office is planned for later.
 
 ## Caller ID & Pay by Link
@@ -167,15 +168,33 @@ Read this before making any changes. It records decisions made while designing a
 - Blog articles can list `related:` root pages; build-blog.py then adds a "From the blog" section (`data-blog-links`) before the closing call to action on those pages, and refreshes it on every build. `seo_title:` gives a shorter browser/Google title.
 - build-structured-data.py also writes BreadcrumbList for root pages with a breadcrumb link, and WebSite on the homepage.
 - `tools/optimise-images.py` adds image width/height and lazy loading below the first section. `node tools/build-og-images.js` makes a 1200x630 sharing image per page in `assets/img/og/` and sets og:image.
-- After any content change, run in this order: `python3 tools/build-blog.py`, `python3 tools/build-hardware-pages.py`, `python3 tools/build-structured-data.py`, `python3 tools/optimise-images.py`, `node tools/build-og-images.js`.
+- After any content change, run in this order: `python3 tools/build-blog.py`, `python3 tools/build-hardware-pages.py`, `python3 tools/build-structured-data.py`, `python3 tools/optimise-images.py`, `python3 tools/update-sitemap-lastmod.py`, `node tools/build-og-images.js`.
 
 ## Zempler Bank partner offer (November 2026)
 
 - Customers who open a Zempler Bank business account through https://www.zemplerbank.com/landing/business/go/generic/?PC=BAS480 get £100 off their EPOS kit. Shown as a subtle "Partner offer" strip (`.partner-strip`) on /shop (under the intro) and /pricing (under the ultimate bundle); links use `rel="sponsored noopener"`.
 - The strip shows the Zempler Bank logo (`assets/img/partners/zempler-bank.png`). There is no checkout tickbox (removed at the user's request) and no automatic discount; staff apply the £100 themselves.
 
+## Google structured data fixes (November 2026)
+
+- Search Console flagged non-critical Product snippet and Merchant listing warnings. The shop markup now lists one Product per option (each model with its own price, image and brand where the option names a single manufacturer: Sunmi, iMin, Honor, Artech), each with availability InStock, new condition and UK shipping details (£9.95, or £19.95 for kiosk packages; next day courier). Products whose brand isn't stated on the site (kitchen screens, printer, cash drawer, 22-inch kiosk that can be Sunmi or Zebra) have no brand.
+- The pricing page plans are marked up as a Service (subscription software), not a Product. Hardware model pages carry no Product markup because they show no price.
+- Not added on purpose: review and aggregateRating (there are no genuine product reviews; never invent them) and hasMerchantReturnPolicy (waiting for the user to decide, since business buyers have no automatic right to return).
+
 ## OnePlusTwo Assistant app privacy policy (December 2026)
 
 - `/ai-app-privacy` (ai-app-privacy.html) is the privacy policy for the OnePlusTwo Assistant phone app, supplied by Abdullah. The address is built into the app and given to Google Play and the App Store: never rename, move, redirect, delete or put it behind a login or cookie wall.
 - Don't change its wording or "Last updated" date; the answers given to Google and Apple must match it word for word. Changes come from Abdullah as a new version. Header and footer may be updated like any other page.
 - Linked as "App privacy policy" in the footer (next to "Privacy policy") on every page, and listed in sitemap.xml. The website privacy policy (/privacy-policy) is separate.
+
+## SEO and AEO audit fixes (December 2026)
+
+- From the audit PDF the user supplied on 3 December 2026. Prices now agree everywhere: complete till kits from £379 + VAT (Tablet POS) or £449 + VAT (desktop, Sunmi D3 Mini); kiosk software on its own £59 a month + VAT is on /pricing (bundle box) and in llms.txt.
+- Keyword H1s on sector, software, hardware and main product pages (e.g. "Cafe POS system that keeps the morning queue moving"); longer titles (about 55 to 64 characters) on the short ones.
+- Sector pages (restaurants, cafes, takeaways, events and festivals, food halls, retail) and /integrations open with a "Quick answer" box (`.quick-answer--page`, 40 to 60 words, facts already on the site) in its own section after the hero. /pricing has a "Key facts" table (`.key-facts`) before the blog links; keep it in step with the pricing list above. It deliberately has no contract row.
+- /integrations has more detail per group and an FAQ. Product pages carry a small "New to the jargon?" link to their glossary term (`.glossary-hint`); quotes link to /customers (`.quote-more`); /software links to /why-us.
+- Organization schema on the homepage has `@id` https://www.oneplustwo.co.uk/#organization, alternate names, legal name, founding date, slogan, knowsAbout, the Companies House number, and in sameAs its Companies House page and the Google Business Profile (https://share.google/gIFvxppXJUL0D2ZJ3) and Trustpilot (https://uk.trustpilot.com/review/oneplustwo.co.uk). WebSite, BlogPosting publisher, pricing provider and shop sellers point to that `@id`.
+- build-structured-data.py also writes: BreadcrumbList on every root page except the homepage and 404; Service with an AggregateOffer (from the plan prices) on the sector pages; AboutPage (why-us), ContactPage (book-a-demo), CollectionPage (blog) and Event (eurocis-2027); a £59 kiosk software offer on /pricing.
+- build-blog.py writes an RSS feed at /blog/feed.xml (linked from blog pages) and shows "Updated <date>" when an article has a later `updated:` date. `tools/update-sitemap-lastmod.py` sets sitemap lastmod to when each page's content (title, description, <main>) last changed in git; it needs full git history.
+- `/.well-known/security.txt` (contact hello@oneplustwo.co.uk, expires end of 2027: renew it before then).
+- Not done on purpose: contract terms (never on the site), Review markup on /customers (self-serving reviews), prices in hardware model page schema (those pages show no prices), returns policy markup (awaiting the user), comparison pages and new articles (need research and sign-off), IndexNow (needs a deploy hook), off-site work.
