@@ -15,7 +15,7 @@ Read this before making any changes. It records decisions made while designing a
 - Plain HTML, CSS and JavaScript. No framework and no build step. Hosted on Vercel, which deploys automatically from GitHub.
 - `vercel.json` sets clean URLs (`pricing.html` is served at `/pricing`) and redirects old Squarespace addresses. Add a redirect whenever a page is renamed or removed.
 - All styling is in `assets/css/styles.css`. Colours and fonts are CSS variables in `:root`. Reuse existing classes rather than adding inline styles.
-- Pages load `styles.css?v=N` (currently 46) and `main.js?v=N` (currently 44). After changing either file, increase N in every HTML page so browsers pick up the new version.
+- Pages load `styles.css?v=N` (currently 47) and `main.js?v=N` (currently 44). After changing either file, increase N in every HTML page so browsers pick up the new version.
 - `assets/js/main.js` handles the mobile menu, the enquiry form, the blog filter, the option pickers and the Why us? timeline.
 - The header and footer are copied into every HTML page. A change to either must be made in every page file.
 - When adding a page: copy an existing page, update the `<title>`, meta description, `canonical` link and `og:` tags, add it to `sitemap.xml`, and link it from the header or footer if needed.
@@ -27,7 +27,7 @@ Read this before making any changes. It records decisions made while designing a
 - Colours: green `#04D98B` (buttons, highlights), dark green `#036B45` (links and text on light backgrounds, since the bright green is too pale for text), black `#161616`, off-white background `#FCFBF7`, mint section tint `#E4F8EE`.
 - Buttons are pill-shaped: green with black text for primary actions, black outline for secondary.
 - Fonts: Bricolage Grotesque for headings, Figtree for body text. Both are self-hosted in `assets/fonts/`.
-- Logos: `assets/img/logo-dark.png` on light backgrounds, `logo-white.png` on dark ones.
+- Logos: `assets/img/logo-dark.png` on light backgrounds, `logo-white.png` on dark ones (the header is dark, so it uses `logo-white.png`).
 - The design should stay warm, friendly and uncluttered.
 
 ## Tone of writing
@@ -173,3 +173,10 @@ Read this before making any changes. It records decisions made while designing a
 
 - Customers who open a Zempler Bank business account through https://www.zemplerbank.com/landing/business/go/generic/?PC=BAS480 get £100 off their EPOS kit. Shown as a subtle "Partner offer" strip (`.partner-strip`) on /shop (under the intro) and /pricing (under the ultimate bundle); links use `rel="sponsored noopener"`.
 - The strip shows the Zempler Bank logo (`assets/img/partners/zempler-bank.png`). There is no checkout tickbox (removed at the user's request) and no automatic discount; staff apply the £100 themselves.
+
+## Redesign (December 2026)
+
+- Layout restyled after a reference site the user supplied; colours and all content unchanged. Rules are in the "Redesign (December 2026)" block at the end of styles.css.
+- Dark header (white logo, white nav) sitting on a dark hero or page head with rounded bottom corners and a soft green glow. Page head content is centred unless the page head uses `grid-2`.
+- Homepage hero: centred headline with "busy hospitality venues" in `<span class="accent">` (green), and two tilted photos either side (`.hero-shot--left` / `--right`). The Trusted By logos sit in the dark `.trusted-band` on light tiles.
+- Section headings are centred; mint sections are rounded inset panels; cards are borderless with a soft shadow and large radius.
