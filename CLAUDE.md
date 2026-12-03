@@ -8,6 +8,7 @@ Read this before making any changes. It records decisions made while designing a
 - Main customers: hospitality (restaurants, cafes, takeaways, events and festivals). Retail is served too, but always shown second.
 - Based at Business Innovation Centre, Binley, Coventry, CV3 2TX. Phone +44 24 7775 2650, email hello@oneplustwo.co.uk.
 - Social: instagram.com/oneplustwoepos, facebook.com/oneplustwoepos, linkedin.com/company/oneplustwo, tiktok.com/@oneplustwoepos
+- Reviews: Trustpilot https://uk.trustpilot.com/review/oneplustwo.co.uk (linked in the footer social links on every page) and Google Business Profile https://share.google/gIFvxppXJUL0D2ZJ3. /customers ends with a "Use OnePlusTwo? Tell us how we're doing" section (`#leave-a-review`) with buttons to both.
 - History: first restaurant in Coventry in 1998; started building its own POS in 2005; limited company in 2013; OnePlusTwo founded as a sister company in 2023; self-service kiosk app launched in 2024. "Nearly 20 years" in POS software.
 
 ## How the site works
