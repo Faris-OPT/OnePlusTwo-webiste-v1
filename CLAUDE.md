@@ -179,3 +179,9 @@ Read this before making any changes. It records decisions made while designing a
 - Search Console flagged non-critical Product snippet and Merchant listing warnings. The shop markup now lists one Product per option (each model with its own price, image and brand where the option names a single manufacturer: Sunmi, iMin, Honor, Artech), each with availability InStock, new condition and UK shipping details (£9.95, or £19.95 for kiosk packages; next day courier). Products whose brand isn't stated on the site (kitchen screens, printer, cash drawer, 22-inch kiosk that can be Sunmi or Zebra) have no brand.
 - The pricing page plans are marked up as a Service (subscription software), not a Product. Hardware model pages carry no Product markup because they show no price.
 - Not added on purpose: review and aggregateRating (there are no genuine product reviews; never invent them) and hasMerchantReturnPolicy (waiting for the user to decide, since business buyers have no automatic right to return).
+
+## OnePlusTwo Assistant app privacy policy (December 2026)
+
+- `/ai-app-privacy` (ai-app-privacy.html) is the privacy policy for the OnePlusTwo Assistant phone app, supplied by Abdullah. The address is built into the app and given to Google Play and the App Store: never rename, move, redirect, delete or put it behind a login or cookie wall.
+- Don't change its wording or "Last updated" date; the answers given to Google and Apple must match it word for word. Changes come from Abdullah as a new version. Header and footer may be updated like any other page.
+- Linked as "App privacy policy" in the footer (next to "Privacy policy") on every page, and listed in sitemap.xml. The website privacy policy (/privacy-policy) is separate.
