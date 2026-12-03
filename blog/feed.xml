@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>OnePlusTwo blog</title>
+    <link>https://www.oneplustwo.co.uk/blog</link>
+    <atom:link href="https://www.oneplustwo.co.uk/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Product updates, company news and practical tips for UK hospitality venues from OnePlusTwo.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Thu, 12 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What is a kitchen display screen, and do you need one?</title>
+      <link>https://www.oneplustwo.co.uk/blog/what-is-a-kitchen-display-screen</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/what-is-a-kitchen-display-screen</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>A kitchen display screen (KDS) shows orders on a screen in your kitchen in real time, instead of printed tickets. Orders arrive from the till, kiosk or online and go to the right station. With OnePlusTwo, screens start from £399 + VAT, plus £19 a month + VAT per screen.</description>
+    </item>
+    <item>
+      <title>How to cut queues at a busy takeaway or cafe</title>
+      <link>https://www.oneplustwo.co.uk/blog/cut-queues-takeaway-cafe</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/cut-queues-takeaway-cafe</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>To cut queues at a takeaway or cafe, let customers order and pay at self-service kiosks, show order progress on a collection screen, send orders straight to a kitchen screen, take orders online before customers arrive, and use fast contactless payments linked to your till.</description>
+    </item>
+    <item>
+      <title>How to choose a POS system for a cafe</title>
+      <link>https://www.oneplustwo.co.uk/blog/choose-pos-system-cafe</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/choose-pos-system-cafe</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>A good cafe POS system keeps the morning queue moving. Look for quick-tap menus, easy options for milks, sizes and extras, fast contactless payments, a loyalty scheme, stock tracking and clear sales reports. With OnePlusTwo, plans start at £49 a month + VAT and complete till kits start from £379 + VAT.</description>
+    </item>
+    <item>
+      <title>How much does an EPOS system cost in the UK?</title>
+      <link>https://www.oneplustwo.co.uk/blog/epos-system-cost-uk</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/epos-system-cost-uk</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>An EPOS system has two costs: a monthly software plan and one-off hardware. With OnePlusTwo, software starts at £49 a month + VAT and complete till kits start from £379 + VAT. Extra tills, kitchen screens and other add-ons are usually £19 a month + VAT each. Card processing fees are separate and vary by provider.</description>
+    </item>
+    <item>
+      <title>Running a food hall on one POS system: what to look for</title>
+      <link>https://www.oneplustwo.co.uk/blog/food-hall-pos-system</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/food-hall-pos-system</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>A food hall works best when the hall and every vendor run on one centralised POS system. Each vendor keeps its own menu, tills and kitchen screens, while the hall sees live sales across every vendor in one place. Self-service kiosks and collection screens help keep queues moving at busy times.</description>
+    </item>
+    <item>
+      <title>Online table bookings with live table status: how it works</title>
+      <link>https://www.oneplustwo.co.uk/blog/online-table-bookings-live-table-status</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/online-table-bookings-live-table-status</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Product updates</category>
+      <description>OnePlusTwo online table bookings let guests book a table on your website. They choose a date and time within your opening hours, pick a table area and select a free table, with table status shown live from your restaurant. Online reservations and table bookings are included in the Essentials and Premium plans.</description>
+    </item>
+    <item>
+      <title>How to choose a POS system for a takeaway</title>
+      <link>https://www.oneplustwo.co.uk/blog/choose-pos-system-takeaway</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/choose-pos-system-takeaway</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>The best POS system for a takeaway brings every order into one place. Look for delivery app integrations (Uber Eats, Deliveroo and Just Eat), your own online ordering website, kitchen display screens, phone order support, clear reports across every channel and support 7 days a week, when you&#x27;re actually open.</description>
+    </item>
+    <item>
+      <title>Are self-service kiosks worth it for a small restaurant or cafe?</title>
+      <link>https://www.oneplustwo.co.uk/blog/are-self-service-kiosks-worth-it</link>
+      <guid isPermaLink="true">https://www.oneplustwo.co.uk/blog/are-self-service-kiosks-worth-it</guid>
+      <pubDate>Thu, 05 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Tips for venues</category>
+      <description>A self-service kiosk is usually worth it if you have counter service and queues at busy times. Kiosks shorten waits, suggest extras so orders are often bigger, and free your team to make and serve. With OnePlusTwo, kiosk hardware starts from £799 + VAT and the software from £59 a month + VAT.</description>
+    </item>
+  </channel>
+</rss>

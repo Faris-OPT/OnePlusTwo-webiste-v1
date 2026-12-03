@@ -19,6 +19,7 @@ Each article is a Markdown file with a header block like this:
     answer: A direct 40 to 60 word answer, shown in the "Quick answer" box.
     draft: true                         (optional: leaves the article unpublished)
     featured: true                      (optional: shows it first, as the large card on /blog)
+    updated: 2026-12-03                 (optional: date of the last real content change, shown as "Updated")
     seo_title: Shorter title           (optional: used in the browser tab and Google when the title is long)
     related: /takeaways, /caller-id     (optional: root pages that show this article in a "From the blog" section)
     ---
@@ -27,7 +28,8 @@ The body supports ## headings, ### headings, paragraphs, - bullet lists, 1. numb
 lists, **bold** and [links](/page).
 
 The script writes blog/<slug>.html for every article, rebuilds the listing inside
-<main> of blog.html, and updates the blog entries in sitemap.xml and llms.txt.
+<main> of blog.html, writes the RSS feed (blog/feed.xml), and updates the blog entries in
+sitemap.xml and llms.txt.
 No dependencies beyond Python 3.
 """
 import datetime
@@ -38,6 +40,8 @@ import os
 import re
 
 SITE = 'https://www.oneplustwo.co.uk'
+FEED = '/blog/feed.xml'
+FEED_LINK = f'<link rel="alternate" type="application/rss+xml" title="OnePlusTwo blog" href="{FEED}">'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTHOR = 'Admin'
 WORDS_PER_MINUTE = 220
@@ -149,6 +153,14 @@ def parse(path):
     return meta
 
 
+def updated_html(post):
+    """' · Updated 3 December 2026' when the header block has a later updated: date."""
+    if not post.get('updated') or post['updated'] <= post['date']:
+        return ''
+    d = datetime.date.fromisoformat(post['updated'])
+    return f' · Updated <time datetime="{post["updated"]}">{nice_date(d)}</time>'
+
+
 def nice_date(d):
     return f'{d.day} {d.strftime("%B %Y")}'
 
@@ -209,7 +221,7 @@ def article_page(template, post, others):
         'datePublished': post['date'],
         'dateModified': post.get('updated', post['date']),
         'author': {'@type': 'Person', 'name': AUTHOR},
-        'publisher': {'@type': 'Organization', 'name': 'OnePlusTwo', 'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/img/logo-dark.png'}},
+        'publisher': {'@type': 'Organization', '@id': SITE + '/#organization', 'name': 'OnePlusTwo', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/img/logo-dark.png'}},
         'mainEntityOfPage': canonical,
         'image': image_abs,
         'articleSection': CATEGORIES[post['category']],
@@ -223,7 +235,7 @@ def article_page(template, post, others):
                 '<a class="text-link" href="/blog">See all articles</a></div><div class="grid grid-3 grid--top" style="gap: 40px 32px;">'
                 + ''.join(card(o) for o in others[:3]) + '</div></div></section>\n')
     main = f'''<main id="main">
-<section class="page-head article-head"><div class="container"><div class="stack article-intro"><a class="breadcrumb" href="/blog">Blog</a><span class="label">{CATEGORIES[post["category"]]}</span><h1 class="h1--page">{esc(post["title"])}</h1><p class="article-meta">By {AUTHOR} · <time datetime="{post["date"]}">{nice_date(post["date_obj"])}</time> · {post["minutes"]} min read</p></div></div></section>
+<section class="page-head article-head"><div class="container"><div class="stack article-intro"><a class="breadcrumb" href="/blog">Blog</a><span class="label">{CATEGORIES[post["category"]]}</span><h1 class="h1--page">{esc(post["title"])}</h1><p class="article-meta">By {AUTHOR} · <time datetime="{post["date"]}">{nice_date(post["date_obj"])}</time>{updated_html(post)} · {post["minutes"]} min read</p></div></div></section>
 <section class="section section--flush-top"><div class="container"><div class="article-wrap">
 {image_html(post, "article-hero")}
 <aside class="quick-answer"><span class="label">Quick answer</span><p>{esc(post["answer"])}</p></aside>
@@ -277,6 +289,26 @@ def update_sitemap(posts):
     write('sitemap.xml', sitemap)
 
 
+def update_feed(posts):
+    """RSS feed of every published article, newest first, at /blog/feed.xml."""
+    from email.utils import format_datetime
+    def rfc822(d):
+        return format_datetime(datetime.datetime(d.year, d.month, d.day, 9, 0, tzinfo=datetime.timezone.utc))
+    newest = sorted(posts, key=lambda p: p['date'], reverse=True)
+    items = ''.join(
+        f'    <item>\n      <title>{esc(p["title"])}</title>\n      <link>{SITE}{p["url"]}</link>\n'
+        f'      <guid isPermaLink="true">{SITE}{p["url"]}</guid>\n      <pubDate>{rfc822(p["date_obj"])}</pubDate>\n'
+        f'      <category>{esc(CATEGORIES[p["category"]])}</category>\n      <description>{esc(p["answer"])}</description>\n    </item>\n'
+        for p in newest)
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            '    <title>OnePlusTwo blog</title>\n    <link>' + SITE + '/blog</link>\n'
+            '    <atom:link href="' + SITE + FEED + '" rel="self" type="application/rss+xml"/>\n'
+            '    <description>Product updates, company news and practical tips for UK hospitality venues from OnePlusTwo.</description>\n'
+            '    <language>en-gb</language>\n    <lastBuildDate>' + rfc822(newest[0]['date_obj']) + '</lastBuildDate>\n'
+            + items + '  </channel>\n</rss>\n')
+    write('blog/feed.xml', feed)
+
+
 def update_llms(posts):
     text = read('llms.txt')
     block = '## Blog\n\n' + ''.join(f'- [{p["title"]}]({SITE}{p["url"]}): {p["answer"]}\n' for p in posts)
@@ -325,6 +357,8 @@ def main():
         raise SystemExit('Two articles share the same slug')
 
     template = read('blog.html')
+    if FEED_LINK not in template:
+        template = template.replace('</head>', FEED_LINK + '\n</head>', 1)
     for old in glob.glob(os.path.join(ROOT, 'blog', '*.html')):
         if os.path.basename(old)[:-5] not in slugs:
             os.remove(old)
@@ -337,6 +371,7 @@ def main():
     listing = mark_blog_current(listing.replace(' aria-current="page"', ''))
     write('blog.html', listing)
     update_sitemap(posts)
+    update_feed(posts)
     update_llms(posts)
     update_related_pages(posts)
     print(f'Built {len(posts)} articles:', ', '.join(slugs))

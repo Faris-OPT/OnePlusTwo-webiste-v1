@@ -15,7 +15,7 @@ Read this before making any changes. It records decisions made while designing a
 - Plain HTML, CSS and JavaScript. No framework and no build step. Hosted on Vercel, which deploys automatically from GitHub.
 - `vercel.json` sets clean URLs (`pricing.html` is served at `/pricing`) and redirects old Squarespace addresses. Add a redirect whenever a page is renamed or removed.
 - All styling is in `assets/css/styles.css`. Colours and fonts are CSS variables in `:root`. Reuse existing classes rather than adding inline styles.
-- Pages load `styles.css?v=N` (currently 46) and `main.js?v=N` (currently 44). After changing either file, increase N in every HTML page so browsers pick up the new version.
+- Pages load `styles.css?v=N` (currently 47) and `main.js?v=N` (currently 44). After changing either file, increase N in every HTML page so browsers pick up the new version.
 - `assets/js/main.js` handles the mobile menu, the enquiry form, the blog filter, the option pickers and the Why us? timeline.
 - The header and footer are copied into every HTML page. A change to either must be made in every page file.
 - When adding a page: copy an existing page, update the `<title>`, meta description, `canonical` link and `og:` tags, add it to `sitemap.xml`, and link it from the header or footer if needed.
@@ -167,7 +167,7 @@ Read this before making any changes. It records decisions made while designing a
 - Blog articles can list `related:` root pages; build-blog.py then adds a "From the blog" section (`data-blog-links`) before the closing call to action on those pages, and refreshes it on every build. `seo_title:` gives a shorter browser/Google title.
 - build-structured-data.py also writes BreadcrumbList for root pages with a breadcrumb link, and WebSite on the homepage.
 - `tools/optimise-images.py` adds image width/height and lazy loading below the first section. `node tools/build-og-images.js` makes a 1200x630 sharing image per page in `assets/img/og/` and sets og:image.
-- After any content change, run in this order: `python3 tools/build-blog.py`, `python3 tools/build-hardware-pages.py`, `python3 tools/build-structured-data.py`, `python3 tools/optimise-images.py`, `node tools/build-og-images.js`.
+- After any content change, run in this order: `python3 tools/build-blog.py`, `python3 tools/build-hardware-pages.py`, `python3 tools/build-structured-data.py`, `python3 tools/optimise-images.py`, `python3 tools/update-sitemap-lastmod.py`, `node tools/build-og-images.js`.
 
 ## Zempler Bank partner offer (November 2026)
 
@@ -185,3 +185,15 @@ Read this before making any changes. It records decisions made while designing a
 - `/ai-app-privacy` (ai-app-privacy.html) is the privacy policy for the OnePlusTwo Assistant phone app, supplied by Abdullah. The address is built into the app and given to Google Play and the App Store: never rename, move, redirect, delete or put it behind a login or cookie wall.
 - Don't change its wording or "Last updated" date; the answers given to Google and Apple must match it word for word. Changes come from Abdullah as a new version. Header and footer may be updated like any other page.
 - Linked as "App privacy policy" in the footer (next to "Privacy policy") on every page, and listed in sitemap.xml. The website privacy policy (/privacy-policy) is separate.
+
+## SEO and AEO audit fixes (December 2026)
+
+- From the audit PDF the user supplied on 3 December 2026. Prices now agree everywhere: complete till kits from £379 + VAT (Tablet POS) or £449 + VAT (desktop, Sunmi D3 Mini); kiosk software on its own £59 a month + VAT is on /pricing (bundle box) and in llms.txt.
+- Keyword H1s on sector, software, hardware and main product pages (e.g. "Cafe POS system that keeps the morning queue moving"); longer titles (about 55 to 64 characters) on the short ones.
+- Sector pages (restaurants, cafes, takeaways, events and festivals, food halls, retail) and /integrations open with a "Quick answer" box (`.quick-answer--page`, 40 to 60 words, facts already on the site) in its own section after the hero. /pricing has a "Key facts" table (`.key-facts`) before the blog links; keep it in step with the pricing list above. It deliberately has no contract row.
+- /integrations has more detail per group and an FAQ. Product pages carry a small "New to the jargon?" link to their glossary term (`.glossary-hint`); quotes link to /customers (`.quote-more`); /software links to /why-us.
+- Organization schema on the homepage has `@id` https://www.oneplustwo.co.uk/#organization, alternate names, legal name, founding date, slogan, knowsAbout, the Companies House number and its Companies House page in sameAs. WebSite, BlogPosting publisher, pricing provider and shop sellers point to that `@id`.
+- build-structured-data.py also writes: BreadcrumbList on every root page except the homepage and 404; Service with an AggregateOffer (from the plan prices) on the sector pages; AboutPage (why-us), ContactPage (book-a-demo), CollectionPage (blog) and Event (eurocis-2027); a £59 kiosk software offer on /pricing.
+- build-blog.py writes an RSS feed at /blog/feed.xml (linked from blog pages) and shows "Updated <date>" when an article has a later `updated:` date. `tools/update-sitemap-lastmod.py` sets sitemap lastmod to when each page's content (title, description, <main>) last changed in git; it needs full git history.
+- `/.well-known/security.txt` (contact hello@oneplustwo.co.uk, expires end of 2027: renew it before then).
+- Not done on purpose: contract terms (never on the site), Review markup on /customers (self-serving reviews), prices in hardware model page schema (those pages show no prices), returns policy markup (awaiting the user), blog author change (awaiting the user), comparison pages and new articles (need research and sign-off), IndexNow (needs a deploy hook), off-site work.

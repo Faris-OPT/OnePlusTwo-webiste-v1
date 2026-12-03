@@ -7,12 +7,15 @@ All prices are in GBP and exclude VAT. Hardware is a one-off cost, separate from
 ## Software plans (per month + VAT)
 
 - [Pricing](https://www.oneplustwo.co.uk/pricing): Starter £49 (order and table management, split payment and split bill, stock control, 7-day support). Essentials £79 (everything in Starter, plus a branded online ordering website, delivery app and other third-party integrations, VoIP integration, loyalty scheme, online table bookings). Premium £109 (everything in Essentials, plus mobile app integrations, multi-store capability and an assigned account manager).
+- Self-service kiosk software on its own: £59 a month + VAT.
 - The ultimate bundle: £99 a month + VAT for the software licences of one POS and one self-service kiosk. Hardware is not included.
 - Extra licences: £19 a month + VAT each for an additional till, kitchen display screen, customer or driver collection screen, or menu screen. Self-service kiosks are £19 a month + VAT each from the second kiosk onwards.
 - Delivery app integrations (Uber Eats, Deliveroo, Just Eat) may carry an additional charge.
 
 ## Products
 
+- [All products](https://www.oneplustwo.co.uk/products): every OnePlusTwo product on one page.
+- [Software](https://www.oneplustwo.co.uk/software): the cloud-based EPOS software that runs the tills, kiosks, kitchen screens and reports.
 - [Point of sale](https://www.oneplustwo.co.uk/point-of-sale): cloud-based tills for hospitality and retail.
 - [Self-service kiosks](https://www.oneplustwo.co.uk/self-service-kiosks): customers order and pay themselves. Kiosk packages from £799 + VAT.
 - [Kitchen display screens](https://www.oneplustwo.co.uk/kitchen-display-screens): orders on screen in the kitchen. From £399 + VAT, plus £19 a month + VAT per screen.
@@ -41,6 +44,7 @@ All prices are in GBP and exclude VAT. Hardware is a one-off cost, separate from
 
 ## Who we serve
 
+- [Who we serve](https://www.oneplustwo.co.uk/who-we-serve): overview of the businesses OnePlusTwo works with.
 - [Restaurants](https://www.oneplustwo.co.uk/restaurants)
 - [Cafes](https://www.oneplustwo.co.uk/cafes)
 - [Takeaways](https://www.oneplustwo.co.uk/takeaways)
@@ -51,8 +55,11 @@ All prices are in GBP and exclude VAT. Hardware is a one-off cost, separate from
 ## Company
 
 - [Why us?](https://www.oneplustwo.co.uk/why-us): building POS software since 2005; OnePlusTwo founded in 2023.
-- [Customers](https://www.oneplustwo.co.uk/customers)
+- [Customers](https://www.oneplustwo.co.uk/customers): venues that use OnePlusTwo and what they say.
+- [System status](https://www.oneplustwo.co.uk/status): live status of OnePlusTwo services and planned maintenance.
+- [Blog](https://www.oneplustwo.co.uk/blog): news and practical guides for venue owners.
 - [Book a demo](https://www.oneplustwo.co.uk/book-a-demo): free 30-minute online demo.
+- Also known as: OnePlusTwo EPOS, One Plus Two. Company: ONE PLUS TWO EPOS LIMITED, registered in England and Wales, company number 15177821.
 - Contact: hello@oneplustwo.co.uk, +44 24 7775 2650. Business Innovation Centre, Binley, Coventry, CV3 2TX.
 
 <!-- blog:start -->
