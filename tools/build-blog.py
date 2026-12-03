@@ -49,7 +49,7 @@ AUTHOR = {
     'slug': 'faris-a',
     'job_title': 'Admin & Digital Media',
     'linkedin': 'https://www.linkedin.com/in/faris-afghan-94362a39b/',
-    'bio': ('Faris looks after the OnePlusTwo website, blog and social media. He writes plain-English guides '
+    'bio': ('Faris looks after the OnePlusTwo website, blog and social media. He writes guides '
             'for venue owners, drawing on the team behind OnePlusTwo, who opened their first restaurant in '
             'Coventry in 1998 and have been building their own POS software since 2005.'),
 }
