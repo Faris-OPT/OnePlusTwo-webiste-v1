@@ -181,9 +181,9 @@ Read this before making any changes. It records decisions made while designing a
 - The pricing page plans are marked up as a Service (subscription software), not a Product. Hardware model pages carry no Product markup because they show no price.
 - Not added on purpose: review and aggregateRating (there are no genuine product reviews; never invent them) and hasMerchantReturnPolicy (waiting for the user to decide, since business buyers have no automatic right to return).
 
-## OnePlusTwo Assistant app privacy policy (December 2026)
+## OnePlusTwo Manager app privacy policy (December 2026)
 
-- `/ai-app-privacy` (ai-app-privacy.html) is the privacy policy for the OnePlusTwo Assistant phone app, supplied by Abdullah. The address is built into the app and given to Google Play and the App Store: never rename, move, redirect, delete or put it behind a login or cookie wall.
+- `/ai-app-privacy` (ai-app-privacy.html) is the privacy policy for the OnePlusTwo Manager phone app (called OnePlusTwo Assistant in earlier versions), supplied by Abdullah. Version 3 (last updated 8 December 2026) added staff records, costs entered in Finances and a "Delete your data" section (`#delete-your-data`), which app stores may link to directly. The address is built into the app and given to Google Play and the App Store: never rename, move, redirect, delete or put it behind a login or cookie wall.
 - Don't change its wording or "Last updated" date; the answers given to Google and Apple must match it word for word. Changes come from Abdullah as a new version. Header and footer may be updated like any other page.
 - Linked as "App privacy policy" in the footer (next to "Privacy policy") on every page, and listed in sitemap.xml. The website privacy policy (/privacy-policy) is separate.
 
